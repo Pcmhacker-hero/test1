@@ -3,7 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 const testing_1 = require("@nestjs/testing");
 const jwt_1 = require("@nestjs/jwt");
 const common_1 = require("@nestjs/common");
-const bcrypt = require("bcrypt");
+const bcrypt = require("bcryptjs");
 const auth_service_1 = require("./auth.service");
 const users_service_1 = require("../users/users.service");
 describe('AuthService', () => {

@@ -28,17 +28,31 @@ exports.AppModule = AppModule = __decorate([
             }),
             typeorm_1.TypeOrmModule.forRootAsync({
                 imports: [config_1.ConfigModule],
-                useFactory: (configService) => ({
-                    type: 'postgres',
-                    host: configService.get('DB_HOST', 'localhost'),
-                    port: configService.get('DB_PORT', 5432),
-                    username: configService.get('DB_USERNAME', 'postgres'),
-                    password: configService.get('DB_PASSWORD', 'postgres'),
-                    database: configService.get('DB_DATABASE', 'finance_portfolio'),
-                    entities: [user_entity_1.User, investment_entity_1.Investment],
-                    synchronize: true,
-                    logging: false,
-                }),
+                useFactory: (configService) => {
+                    const databaseUrl = configService.get('DATABASE_URL');
+                    if (databaseUrl) {
+                        return {
+                            type: 'postgres',
+                            url: databaseUrl,
+                            entities: [user_entity_1.User, investment_entity_1.Investment],
+                            synchronize: true,
+                            ssl: configService.get('DB_SSL') === 'false' ? false : { rejectUnauthorized: false },
+                            logging: false,
+                        };
+                    }
+                    return {
+                        type: 'postgres',
+                        host: configService.get('DB_HOST', 'localhost'),
+                        port: configService.get('DB_PORT', 5432),
+                        username: configService.get('DB_USERNAME', 'postgres'),
+                        password: configService.get('DB_PASSWORD', 'postgres'),
+                        database: configService.get('DB_DATABASE', 'finance_portfolio'),
+                        entities: [user_entity_1.User, investment_entity_1.Investment],
+                        synchronize: true,
+                        ssl: configService.get('DB_SSL') === 'true' ? { rejectUnauthorized: false } : false,
+                        logging: false,
+                    };
+                },
                 inject: [config_1.ConfigService],
             }),
             users_module_1.UsersModule,

@@ -1,14 +1,8 @@
 import { NestFactory } from '@nestjs/core';
 import { ValidationPipe } from '@nestjs/common';
-import express from 'express';
 import { ExpressAdapter } from '@nestjs/platform-express';
-
-let AppModule: any;
-try {
-  AppModule = require('../dist/app.module').AppModule;
-} catch (e) {
-  AppModule = require('../src/app.module').AppModule;
-}
+import express from 'express';
+import { AppModule } from '../dist/app.module';
 
 const server = express();
 let cachedApp: any;
@@ -45,7 +39,7 @@ export default async function handler(req: any, res: any) {
     console.error('Vercel Serverless NestJS Error:', err);
     res.status(500).json({
       statusCode: 500,
-      message: 'Backend server error during initialization',
+      message: 'Backend initialization error',
       error: err?.message || String(err),
     });
   }
