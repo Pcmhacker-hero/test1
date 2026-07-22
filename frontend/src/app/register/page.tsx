@@ -38,7 +38,12 @@ export default function RegisterPage() {
       setError('');
       await register({ name, email, password });
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Registration failed. Email might already exist.');
+      if (!err.response) {
+        setError('Cannot connect to backend server. Check NEXT_PUBLIC_API_URL environment variable.');
+      } else {
+        const msg = err.response.data?.message;
+        setError(Array.isArray(msg) ? msg.join(', ') : (msg || 'Registration failed. Email might already exist.'));
+      }
     } finally {
       setIsSubmitting(false);
     }

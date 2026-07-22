@@ -33,7 +33,12 @@ export default function LoginPage() {
       setError('');
       await login({ email, password });
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Invalid email or password');
+      if (!err.response) {
+        setError('Cannot connect to backend server. Check NEXT_PUBLIC_API_URL environment variable.');
+      } else {
+        const msg = err.response.data?.message;
+        setError(Array.isArray(msg) ? msg.join(', ') : (msg || 'Invalid email or password'));
+      }
     } finally {
       setIsSubmitting(false);
     }
